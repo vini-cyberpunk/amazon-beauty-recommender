@@ -1,0 +1,8 @@
+pandas
+numpy
+huggingface_hub
+matplolib
+seaborn
+scikit-learn
+jupyter
+
