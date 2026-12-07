@@ -10,6 +10,10 @@ import pandas as pd
 from beauty_recs.models import MODEL_NAMES, RecommendationIndex
 
 
+def _is_head_item(train_reviewers: int) -> bool:
+    return train_reviewers >= 5
+
+
 def _ranking_metrics(rank: int | None, ks: tuple[int, ...]) -> dict[str, float]:
     result: dict[str, float] = {}
     for k in ks:
@@ -68,7 +72,7 @@ def evaluate(
                     if train_user_counts.get(user, 0) >= 3
                     else "low-history (1-2 train products)",
                     "item_group": "head (>=5 train users)"
-                    if train_item_counts.get(target, 0) >= 5
+                    if _is_head_item(train_item_counts.get(target, 0))
                     else "tail/cold (<5 train users)",
                 }
             )
@@ -88,7 +92,7 @@ def evaluate(
     tail_items = {
         position
         for position, item in enumerate(index.item_ids)
-        if train_item_counts.get(item, 0) <= 5
+        if not _is_head_item(train_item_counts.get(item, 0))
     }
     for model in MODEL_NAMES:
         frame = pd.DataFrame(model_rows[model])

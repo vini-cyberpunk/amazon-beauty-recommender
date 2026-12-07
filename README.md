@@ -1,9 +1,7 @@
 # Amazon Beauty Recommender
 
 Local, CPU-first recommendation for the Amazon Reviews 2023 `All_Beauty`
-catalog. The GitHub repository is currently
-[`vini-cyberpunk/amazon-beuty-recommender`](https://github.com/vini-cyberpunk/amazon-beuty-recommender);
-the repository's existing name retains the typo.
+catalog.
 
 ## Problem and data
 
@@ -58,7 +56,7 @@ Every ranking is over the full 112,590-item catalog, excluding only that user's
 positive training history (no sampled negatives). We report macro Recall,
 HitRate, NDCG and MRR at K=5/10/20; with one target per user, Recall and HitRate
 coincide. Beyond-accuracy measures are catalog coverage@20, long-tail share@20
-(at most five positive training reviewers), and mean intra-list content
+(fewer than five positive training reviewers), and mean intra-list content
 diversity@10. Slices distinguish low-history (1–2 train products) vs. warm
 (3+) users and head (5+ train reviewers) vs. tail/cold targets.
 

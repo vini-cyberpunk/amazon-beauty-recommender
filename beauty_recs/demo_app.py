@@ -38,8 +38,12 @@ def main() -> None:
                     st.caption(f"Fallback: {row['cold_start_reason']}")
     else:
         user = st.text_input("User ID (unknown IDs receive a cold-start fallback)")
+        model = st.selectbox(
+            "Recommendation model",
+            ("content", "hybrid", "collaborative", "recency", "popularity"),
+        )
         if st.button("Recommend") and user:
-            results = index.recommend(user, count)
+            results = index.recommend(user, count, model=model)
             for row in results:
                 st.write(f"**{row['title']}** · `{row['item_id']}` · score {row['score']:.4f}")
                 st.caption(row["reason"])

@@ -86,3 +86,23 @@ def test_artifact_round_trip_preserves_recommendations(training_data, tmp_path):
 
     assert restored.recommend("u1", k=3) == before
     assert restored.similar_items("i1", k=3) == index.similar_items("i1", k=3)
+
+
+def test_collaborative_history_cap_uses_latest_timestamps():
+    items = ["z-old", *(f"a-new-{i:02d}" for i in range(50))]
+    ordered_items = sorted(items)
+    index = RecommendationIndex()
+    index.item_index = {item: position for position, item in enumerate(ordered_items)}
+    timestamps = pd.date_range("2021-01-01", periods=len(items), tz="UTC")
+    positive = pd.DataFrame(
+        {
+            "user_id": ["u1"] * len(items),
+            "parent_asin": items,
+            "timestamp": timestamps,
+        }
+    )
+
+    neighbors = index._build_neighbors(positive)
+
+    assert index.item_index["z-old"] not in neighbors
+    assert index.item_index["a-new-00"] in neighbors

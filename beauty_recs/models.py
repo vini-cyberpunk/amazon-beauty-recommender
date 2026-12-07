@@ -151,11 +151,19 @@ class RecommendationIndex:
             positive["parent_asin"].astype(str).map(self.item_index).tolist()
         )
         pair_counts: Counter[tuple[int, int]] = Counter()
-        grouped = positive.groupby("user_id", sort=False)["parent_asin"].agg(list)
+        ordered = positive.sort_values("timestamp", kind="stable")
+        grouped = ordered.groupby("user_id", sort=False)["parent_asin"].agg(list)
         for values in grouped:
-            indices = sorted({self.item_index[str(item)] for item in values})
-            if len(indices) > 50:
-                indices = indices[-50:]
+            indices = []
+            seen = set()
+            for value in reversed(values):
+                item = self.item_index[str(value)]
+                if item not in seen:
+                    indices.append(item)
+                    seen.add(item)
+                    if len(indices) == 50:
+                        break
+            indices.reverse()
             pair_counts.update(combinations(indices, 2))
         neighbors: dict[int, list[tuple[int, float]]] = {}
         for (left, right), count in pair_counts.items():
