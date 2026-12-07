@@ -1,5 +1,10 @@
 # data
 data/
+artifacts/
+models/
+*.joblib
+*.npz
+*.parquet
 *.gz
 *.jsonl
 *.csv
@@ -215,6 +220,8 @@ tempCodeRunnerFile.py
 
 # Ruff stuff:
 .ruff_cache/
+__pycache__/
+.DS_Store
 
 # PyPI configuration file
 .pypirc
