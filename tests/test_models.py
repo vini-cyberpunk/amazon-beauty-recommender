@@ -106,3 +106,24 @@ def test_collaborative_history_cap_uses_latest_timestamps():
 
     assert index.item_index["z-old"] not in neighbors
     assert index.item_index["a-new-00"] in neighbors
+
+
+def test_build_neighbors_no_duplicate_edges_and_hybrid_cold_start(training_data):
+    positive, ratings, metadata = training_data
+    # Out-of-order item IDs should still produce canonical sorted pairs with no duplicate edges
+    shuffled = pd.DataFrame(
+        {
+            "user_id": ["u1", "u1", "u2", "u2"],
+            "parent_asin": ["i3", "i1", "i1", "i3"],
+            "timestamp": pd.date_range("2021-01-01", periods=4, tz="UTC"),
+        }
+    )
+    index = RecommendationIndex(max_features=500).fit(positive, metadata, ratings)
+    neighbors = index._build_neighbors(shuffled)
+    for item_id, nbrs in neighbors.items():
+        ids = [n for n, _ in nbrs]
+        assert len(ids) == len(set(ids)), f"Duplicate neighbor edge for {item_id}"
+
+    # Hybrid cold-start must flag popularity_fallback=True
+    _, fallback = index._scores_with_fallback("brand-new-user", "hybrid")
+    assert fallback is True

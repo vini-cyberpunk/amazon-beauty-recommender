@@ -15,12 +15,12 @@ def get_index(artifact_dir: str):
 
 
 def main() -> None:
+    st.set_page_config(page_title="Beauty product recommendations")
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact-dir", default="artifacts/latest")
     args, _ = parser.parse_known_args(sys.argv[1:])
     index = get_index(args.artifact_dir)
 
-    st.set_page_config(page_title="Beauty product recommendations")
     st.title("Beauty product recommendations")
     st.caption("Local CPU demo · sparse content retrieval with train-only popularity fallback")
     mode = st.radio("Explore", ("Related products", "Personalized recommendations"))

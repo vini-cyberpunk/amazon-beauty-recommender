@@ -164,6 +164,7 @@ class RecommendationIndex:
                     if len(indices) == 50:
                         break
             indices.reverse()
+            indices.sort()
             pair_counts.update(combinations(indices, 2))
         neighbors: dict[int, list[tuple[int, float]]] = {}
         for (left, right), count in pair_counts.items():
@@ -238,9 +239,10 @@ class RecommendationIndex:
         content = self._scaled(self._content_scores(history))
         collaborative = self._scaled(self._collaborative_scores(history))
         popularity = self._scaled(self.item_popularity)
+        popularity_fallback = not bool(np.any(content)) and not bool(np.any(collaborative))
         return (
             (0.45 * content + 0.35 * collaborative + 0.20 * popularity).astype(np.float32),
-            False,
+            popularity_fallback,
         )
 
     def score_items(self, user_id: str, model: str = "hybrid") -> np.ndarray:
@@ -328,6 +330,7 @@ class RecommendationIndex:
         sparse.save_npz(artifact_dir / "item_features.npz", self.item_features, compressed=True)
         state = self.__dict__.copy()
         del state["item_features"]
+        state.pop("vectorizer", None)
         joblib.dump(state, artifact_dir / "index.joblib", compress=3)
 
     @classmethod

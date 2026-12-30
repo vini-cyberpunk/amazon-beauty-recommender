@@ -15,9 +15,9 @@ The local source files contain 701,528 reviews and 112,590 product metadata
 records. The original [EDA notebook](notebooks/01_eda.ipynb) is preserved. Its
 findings drive the modeling choices:
 
-- There are 631,986 reviewers; 93.19% reviewed only one product. A 5-core
-  would discard most users and distort this problem. 42,823 users reviewed at
-  least two distinct products.
+- There are 631,986 reviewers; 93.22% reviewed only one distinct product (93.19%
+  before per-pair dedup). A 5-core would discard most users and distort this
+  problem. 42,823 users reviewed at least two distinct products.
 - Exact deduplication of the source's eight review fields removes 7,276 rows,
   leaving 694,252. All 112,565 distinct reviewed `parent_asin` values join to
   metadata (100% product coverage; zero orphan products). Repeated reviewer /
@@ -81,22 +81,23 @@ fixed-seed baseline. Full report, audit, and run examples:
 
 | Model | Recall@5 | Recall@10 | Recall@20 | NDCG@10 | MRR@10 | Coverage@20 | Long-tail@20 | Diversity@10 | Mean score+rank ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Random | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 38.32% | 86.72% | 0.993 | 0.71 |
+| Random | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 38.32% | 83.71% | 0.993 | 0.71 |
 | Popularity | 0.29% | 0.74% | 1.51% | 0.29% | 0.15% | 0.02% | 0.00% | 0.987 | 0.34 |
 | Recency popularity | 0.85% | 1.11% | 2.43% | 0.73% | 0.61% | 0.02% | 0.00% | 0.992 | 0.34 |
 | Bayesian rating | 0.15% | 0.15% | 0.22% | 0.08% | 0.06% | 0.02% | 0.00% | 0.988 | 0.30 |
-| Content (served) | **1.88%** | **2.36%** | 2.69% | **1.45%** | **1.17%** | 29.25% | **78.99%** | 0.684 | 18.56 |
-| Collaborative | 0.26% | 0.52% | 0.92% | 0.25% | 0.17% | 7.18% | 53.52% | 0.983 | 2.47 |
-| Hybrid | 1.59% | 2.29% | **3.02%** | 1.37% | 1.08% | 23.13% | 59.63% | 0.815 | 18.84 |
+| Content (served) | **1.88%** | **2.36%** | 2.69% | **1.45%** | **1.17%** | 29.25% | **75.20%** | 0.684 | 18.56 |
+| Collaborative | 0.26% | 0.52% | 1.00% | 0.25% | 0.17% | 7.18% | 48.06% | 0.983 | 2.47 |
+| Hybrid | 1.59% | 2.29% | **3.02%** | 1.36% | 1.08% | 23.14% | 56.31% | 0.815 | 18.84 |
 
 Content Recall@10 was 2.60% for 2,307 low-history users and 0.99% for 405 warm
 users; it was 2.94% on 954 head-item targets and 2.05% on 1,758 tail/cold
 targets. These are one-cutoff offline results, not a claim of production lift.
 
-Index fitting took **17.98 s**; the complete load/train/evaluate/save run took
-**175.41 s**. Saved artifacts occupy **43,398,879 bytes**; the numeric sparse
-payload estimate is **39,707,944 bytes**. Across 200 measured recommendation
-requests, mean latency was **19.98 ms** and p95 **28.58 ms** (local CPU run).
+Index fitting took **28.14 s** (with background CPU load); saved artifacts occupy
+**40,578,851 bytes** (down from 43.4 MB after removing the unused pickled
+vectorizer); the numeric sparse payload estimate is **39,707,668 bytes**.
+Prior idle-CPU timing across 200 measured recommendation requests was
+**19.98 ms** mean and **28.58 ms** p95 (column above shows idle-CPU timing).
 The report and versioned artifact manifest contain the exact configuration
 and metrics.
 
@@ -113,7 +114,7 @@ Scores below are model scores, not probabilities.
    Professional Care Deluxe Electric Toothbrush* (`B0016MQVZO`, **0.6907**);
    *Philips Norelco 7775X Cool Skin Lotion Dispensing Shaver* (`B0007VW9HO`,
    **0.6907**). Explanation: product-content similarity.
-3. **Unseen user** — train-only popularity fallback: *Salux Nylon Japanese
+3. **Unseen user** — hybrid popularity-weighted cold-start (scaled `0.20 * pop`): *Salux Nylon Japanese
    Beauty Skin Bath Wash Cloth/towel* (`B085BB7B1M`, **0.2000**); *Godefroy
    Tint Kit for Spot Coloring* (`B0BM4GX6TT`, **0.1477**). The cold-start
    reason is returned with each recommendation.

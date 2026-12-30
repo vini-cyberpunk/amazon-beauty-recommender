@@ -19,14 +19,14 @@
     "max_neighbors": 100,
     "positive_interaction": "rating >= 4; verified_purchase is not used as a filter or weight"
   },
-  "build_seconds": 17.981486728000164,
-  "pipeline_seconds": 175.41049620299964,
-  "artifact_numeric_memory_estimate_bytes": 39707944,
-  "artifact_size_bytes": 43398879,
+  "build_seconds": 28.143238657999973,
+  "pipeline_seconds": 520.7426931260002,
+  "artifact_numeric_memory_estimate_bytes": 39707668,
+  "artifact_size_bytes": 40578851,
   "request_latency": {
     "queries": 200,
-    "mean_latency_ms": 19.976777709980524,
-    "p95_latency_ms": 28.583370298929342
+    "mean_latency_ms": 94.6264756999949,
+    "p95_latency_ms": 190.7211443999017
   },
   "audit": {
     "raw_review_rows": 701528,
@@ -103,11 +103,11 @@
         "NDCG@20": 0.0,
         "MRR@20": 0.0,
         "catalog_coverage_at_20": 0.38321342925659474,
-        "long_tail_share_at_20": 0.8671828908554572,
+        "long_tail_share_at_20": 0.837094395280236,
         "mean_train_popularity_at_20": 3.9694321155548096,
         "mean_intra_list_diversity_at_10": 0.9926891677674994,
-        "mean_query_latency_ms": 0.7058801869336958,
-        "p95_query_latency_ms": 1.1681034504363195,
+        "mean_query_latency_ms": 2.469448708700065,
+        "p95_query_latency_ms": 11.405699149975133,
         "latency_queries": 2712,
         "slices": {
           "low-history (1-2 train products)": {
@@ -189,8 +189,8 @@
         "long_tail_share_at_20": 0.0,
         "mean_train_popularity_at_20": 810.379638671875,
         "mean_intra_list_diversity_at_10": 0.9869609495135887,
-        "mean_query_latency_ms": 0.33730555089484493,
-        "p95_query_latency_ms": 0.5319310500453867,
+        "mean_query_latency_ms": 1.3357928399717094,
+        "p95_query_latency_ms": 6.7825454499597955,
         "latency_queries": 2712,
         "slices": {
           "low-history (1-2 train products)": {
@@ -272,8 +272,8 @@
         "long_tail_share_at_20": 0.0,
         "mean_train_popularity_at_20": 657.7567749023438,
         "mean_intra_list_diversity_at_10": 0.9920367921831685,
-        "mean_query_latency_ms": 0.3352145718939438,
-        "p95_query_latency_ms": 0.5232095511928492,
+        "mean_query_latency_ms": 1.2532273506650176,
+        "p95_query_latency_ms": 6.69871235012351,
         "latency_queries": 2712,
         "slices": {
           "low-history (1-2 train products)": {
@@ -355,8 +355,8 @@
         "long_tail_share_at_20": 0.0,
         "mean_train_popularity_at_20": 167.39617919921875,
         "mean_intra_list_diversity_at_10": 0.9876253444888247,
-        "mean_query_latency_ms": 0.29984572936354087,
-        "p95_query_latency_ms": 0.47302219963967196,
+        "mean_query_latency_ms": 0.9207888882739336,
+        "p95_query_latency_ms": 3.5463721998667093,
         "latency_queries": 2712,
         "slices": {
           "low-history (1-2 train products)": {
@@ -435,11 +435,11 @@
         "NDCG@20": 0.015316484282778752,
         "MRR@20": 0.011902348425694957,
         "catalog_coverage_at_20": 0.292477129407585,
-        "long_tail_share_at_20": 0.7898967551622419,
+        "long_tail_share_at_20": 0.7519727138643068,
         "mean_train_popularity_at_20": 6.585748672485352,
         "mean_intra_list_diversity_at_10": 0.6839125441238944,
-        "mean_query_latency_ms": 18.56038884882732,
-        "p95_query_latency_ms": 26.897159650525282,
+        "mean_query_latency_ms": 61.75801501548485,
+        "p95_query_latency_ms": 183.31256050000772,
         "latency_queries": 2712,
         "slices": {
           "low-history (1-2 train products)": {
@@ -513,16 +513,16 @@
         "HitRate@10": 0.005162241887905605,
         "NDCG@10": 0.0024891311057893477,
         "MRR@10": 0.0016949946153485976,
-        "Recall@20": 0.009218289085545723,
-        "HitRate@20": 0.009218289085545723,
-        "NDCG@20": 0.003511507923281757,
-        "MRR@20": 0.0019727956847809445,
-        "catalog_coverage_at_20": 0.07182698285815792,
-        "long_tail_share_at_20": 0.5351954277286136,
-        "mean_train_popularity_at_20": 240.6212615966797,
-        "mean_intra_list_diversity_at_10": 0.9833520189543038,
-        "mean_query_latency_ms": 2.468349667777732,
-        "p95_query_latency_ms": 4.690355850561899,
+        "Recall@20": 0.00995575221238938,
+        "HitRate@20": 0.00995575221238938,
+        "NDCG@20": 0.003706545882592645,
+        "MRR@20": 0.0020308988402292327,
+        "catalog_coverage_at_20": 0.07178257394084732,
+        "long_tail_share_at_20": 0.4806231563421829,
+        "mean_train_popularity_at_20": 240.6232452392578,
+        "mean_intra_list_diversity_at_10": 0.9833386110081433,
+        "mean_query_latency_ms": 8.596035590708661,
+        "p95_query_latency_ms": 31.20615744996939,
         "latency_queries": 2712,
         "slices": {
           "low-history (1-2 train products)": {
@@ -550,10 +550,10 @@
             "HitRate@10": 0.0,
             "NDCG@10": 0.0,
             "MRR@10": 0.0,
-            "Recall@20": 0.0,
-            "HitRate@20": 0.0,
-            "NDCG@20": 0.0,
-            "MRR@20": 0.0
+            "Recall@20": 0.0049382716049382715,
+            "HitRate@20": 0.0049382716049382715,
+            "NDCG@20": 0.001306031964570691,
+            "MRR@20": 0.0003890759446315002
           },
           "head (>=5 train users)": {
             "targets": 954,
@@ -580,10 +580,10 @@
             "HitRate@10": 0.0,
             "NDCG@10": 0.0,
             "MRR@10": 0.0,
-            "Recall@20": 0.0,
-            "HitRate@20": 0.0,
-            "NDCG@20": 0.0,
-            "MRR@20": 0.0
+            "Recall@20": 0.0011376564277588168,
+            "HitRate@20": 0.0011376564277588168,
+            "NDCG@20": 0.0003008776710188452,
+            "MRR@20": 8.963353673251285e-05
           }
         }
       },
@@ -594,18 +594,18 @@
         "MRR@5": 0.009888151425762045,
         "Recall@10": 0.022861356932153392,
         "HitRate@10": 0.022861356932153392,
-        "NDCG@10": 0.01365156529667992,
-        "MRR@10": 0.010847585100903685,
+        "NDCG@10": 0.013646242700396088,
+        "MRR@10": 0.010842463829189493,
         "Recall@20": 0.03023598820058997,
         "HitRate@20": 0.03023598820058997,
-        "NDCG@20": 0.015496368506576073,
-        "MRR@20": 0.011343572998472789,
-        "catalog_coverage_at_20": 0.2312727595701217,
-        "long_tail_share_at_20": 0.5962942477876106,
-        "mean_train_popularity_at_20": 251.38172912597656,
-        "mean_intra_list_diversity_at_10": 0.8149999422749236,
-        "mean_query_latency_ms": 18.84120734732927,
-        "p95_query_latency_ms": 27.62837799982662,
+        "NDCG@20": 0.015491045910292241,
+        "MRR@20": 0.011338451726758597,
+        "catalog_coverage_at_20": 0.23135269562128075,
+        "long_tail_share_at_20": 0.5630899705014749,
+        "mean_train_popularity_at_20": 251.3834228515625,
+        "mean_intra_list_diversity_at_10": 0.8148773832790619,
+        "mean_query_latency_ms": 61.74592669911613,
+        "p95_query_latency_ms": 181.56477394999226,
         "latency_queries": 2712,
         "slices": {
           "low-history (1-2 train products)": {
@@ -631,12 +631,12 @@
             "MRR@5": 0.002962962962962963,
             "Recall@10": 0.007407407407407408,
             "HitRate@10": 0.007407407407407408,
-            "NDCG@10": 0.004203253540790791,
-            "MRR@10": 0.003271604938271605,
+            "NDCG@10": 0.004167611859008698,
+            "MRR@10": 0.0032373113854595337,
             "Recall@20": 0.014814814814814815,
             "HitRate@20": 0.014814814814814815,
-            "NDCG@20": 0.0059939236147038034,
-            "MRR@20": 0.003718631485516017
+            "NDCG@20": 0.0059582819329217105,
+            "MRR@20": 0.003684337932703946
           },
           "head (>=5 train users)": {
             "targets": 954,
@@ -646,12 +646,12 @@
             "MRR@5": 0.010656883298392731,
             "Recall@10": 0.031446540880503145,
             "HitRate@10": 0.031446540880503145,
-            "NDCG@10": 0.016786649260831517,
-            "MRR@10": 0.012339439619313835,
+            "NDCG@10": 0.016771518358188176,
+            "MRR@10": 0.012324881035572862,
             "Recall@20": 0.0429769392033543,
             "HitRate@20": 0.0429769392033543,
-            "NDCG@20": 0.01966681513419227,
-            "MRR@20": 0.013111370344074749
+            "NDCG@20": 0.01965168423154893,
+            "MRR@20": 0.013096811760333773
           },
           "tail/cold (<5 train users)": {
             "targets": 1758,
@@ -762,35 +762,35 @@
           "item_id": "B085BB7B1M",
           "title": "Salux Nylon Japanese Beauty Skin Bath Wash Cloth/towel (3) Blue Yellow and Pink",
           "score": 0.20000000298023224,
-          "reason": "hybrid baseline; no user personalization is available",
+          "reason": "train-only popularity fallback because no usable personalization signal exists",
           "cold_start_reason": "unseen user"
         },
         {
           "item_id": "B0BM4GX6TT",
           "title": "Godefroy Tint Kit for Spot Coloring, Dark Brown",
           "score": 0.1476580798625946,
-          "reason": "hybrid baseline; no user personalization is available",
+          "reason": "train-only popularity fallback because no usable personalization signal exists",
           "cold_start_reason": "unseen user"
         },
         {
           "item_id": "B07C533XCW",
           "title": "Segbeauty empty bottle 160083",
           "score": 0.13700233399868011,
-          "reason": "hybrid baseline; no user personalization is available",
+          "reason": "train-only popularity fallback because no usable personalization signal exists",
           "cold_start_reason": "unseen user"
         },
         {
           "item_id": "B09X9BG4FC",
           "title": "Makone Crystal Crowns and Tiaras with Comb Headband for Girl or Women Birthday Party Wedding Prom Bridal Christmas Valentine… (03 Pink)",
           "score": 0.11744730919599533,
-          "reason": "hybrid baseline; no user personalization is available",
+          "reason": "train-only popularity fallback because no usable personalization signal exists",
           "cold_start_reason": "unseen user"
         },
         {
           "item_id": "B00R1TAN7I",
           "title": "GranNaturals Boar Bristle Smoothing Hair Brush for Women and Men - Medium/Soft Bristles - Natural Wooden Large Flat Square Paddle Hairbrush for Fine, Thin, Straight, Long, or Short Hair",
           "score": 0.11522247642278671,
-          "reason": "hybrid baseline; no user personalization is available",
+          "reason": "train-only popularity fallback because no usable personalization signal exists",
           "cold_start_reason": "unseen user"
         }
       ]
@@ -836,5 +836,5 @@
       ]
     }
   },
-  "artifact_dir": "artifacts/run-20261207T132931Z"
+  "artifact_dir": "artifacts/run-20261230T103858Z"
 }
