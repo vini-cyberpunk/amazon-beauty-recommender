@@ -96,8 +96,13 @@ targets. These are one-cutoff offline results, not a claim of production lift.
 Index fitting took **28.14 s** (with background CPU load); saved artifacts occupy
 **40,578,851 bytes** (down from 43.4 MB after removing the unused pickled
 vectorizer); the numeric sparse payload estimate is **39,707,668 bytes**.
-Prior idle-CPU timing across 200 measured recommendation requests was
-**19.98 ms** mean and **28.58 ms** p95 (column above shows idle-CPU timing).
+In the table above, **`18.56 ms`** (`mean score+rank ms`) and the prior
+200-query timing (**`19.98 ms` mean / `28.58 ms` p95**) reflect an **idle-CPU
+run**. The latest full-pipeline JSON ([reports/real_run.json](reports/real_run.json),
+measured across all `2,712` evaluation queries under pipeline load) records
+**`61.76 ms` mean (`183.31 ms` p95)** for content scoring (`61.75 ms` /
+`181.56 ms` hybrid; `94.63 ms` mean / `190.72 ms` p95 across 200 end-to-end
+`request_latency` calls).
 The report and versioned artifact manifest contain the exact configuration
 and metrics.
 
